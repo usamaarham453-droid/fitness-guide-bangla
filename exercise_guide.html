@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ফিটনেস গাইড | Exercise Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a1a2e;
+    --accent: #e94560;
+    --accent2: #0f3460;
+    --gold: #f5a623;
+    --light: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #2d2d2d;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Hind Siliguri', sans-serif;
+    background: #f0f4f8;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: rgba(233,69,96,0.15);
+    border-radius: 50%;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 250px; height: 250px;
+    background: rgba(245,166,35,0.1);
+    border-radius: 50%;
+  }
+
+  .hero {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 24px 60px;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(233,69,96,0.2);
+    border: 1px solid rgba(233,69,96,0.4);
+    color: #f88;
+    font-size: 13px;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 span {
+    color: var(--accent);
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 560px;
+    margin: 0 auto 36px;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* NAV */
+  nav {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+
+  nav a {
+    padding: 16px 20px;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+
+  nav a:hover, nav a.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* MAIN */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 24px;
+  }
+
+  section {
+    margin-bottom: 64px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .section-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--accent);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .section-header h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .section-header p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* CARDS GRID */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  }
+
+  .card-thumb {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+    position: relative;
+  }
+
+  .card-thumb.warm { background: linear-gradient(135deg, #ffecd2, #fcb69f); }
+  .card-thumb.cool { background: linear-gradient(135deg, #d4e4fb, #a1c4fd); }
+  .card-thumb.green { background: linear-gradient(135deg, #d4f4dd, #96dda9); }
+  .card-thumb.purple { background: linear-gradient(135deg, #e8d5f5, #c4a1d5); }
+
+  .card-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(0,0,0,0.15);
+    color: white;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  .card-body {
+    padding: 20px;
+  }
+
+  .card-body h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--primary);
+  }
+
+  .card-body p {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .meta-chip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .meta-chip span:first-child { font-size: 14px; }
+
+  /* SCHEDULE TABLE */
+  .schedule-grid {
+    display: grid;
+    gap: 8px;
+  }
+
+  .day-row {
+    background: white;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  .day-name {
+    font-weight: 700;
+    font-size: 14px;
+    width: 90px;
+    color: var(--primary);
+    flex-shrink: 0;
+  }
+
+  .day-exercises {
+    flex: 1;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .ex-tag {
+    background: #f0f4f8;
+    color: var(--accent2);
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .rest-tag {
+    background: #fef3f2;
+    color: #e94560;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .day-duration {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* TIPS */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .tip-card {
+    background: white;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--accent);
+  }
+
+  .tip-card.blue { border-left-color: #3b82f6; }
+  .tip-card.green { border-left-color: #22c55e; }
+  .tip-card.gold { border-left-color: var(--gold); }
+
+  .tip-icon { font-size: 28px; margin-bottom: 12px; }
+
+  .tip-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .tip-card p {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* NUTRITION */
+  .nutrition-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .nutrient {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+
+  .nutrient-icon { font-size: 36px; margin-bottom: 10px; }
+  .nutrient h4 { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+  .nutrient p { font-size: 12.5px; color: var(--muted); }
+
+  /* PROGRESS TRACKER */
+  .tracker {
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+  }
+
+  .tracker h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--primary);
+  }
+
+  .weeks {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .week {
+    text-align: center;
+    padding: 16px 8px;
+    border-radius: 12px;
+    background: #f0f4f8;
+  }
+
+  .week.done { background: #dcfce7; }
+  .week.current { background: #fef9ee; border: 2px solid var(--gold); }
+
+  .week-num { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .week-goal { font-size: 13px; font-weight: 600; color: var(--primary); }
+  .week-check { font-size: 20px; margin-top: 8px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--primary);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 14px;
+  }
+
+  footer strong {
+    color: var(--accent);
+  }
+
+  @media (max-width: 600px) {
+    .hero-stats { gap: 24px; }
+    .day-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .weeks { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hero">
+    <div class="hero-badge">🏋️ ফিটনেস ও সুস্বাস্থ্য</div>
+    <h1>আপনার <span>ব্যায়াম গাইড</span><br>শুরু হোক আজ থেকেই</h1>
+    <p>সঠিক পদ্ধতিতে ব্যায়াম করুন, সুস্থ থাকুন — শুরু থেকে উন্নত পর্যন্ত সবার জন্য সম্পূর্ণ গাইড।</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">7</span>
+        <span class="stat-label">সাপ্তাহিক প্ল্যান</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">20+</span>
+        <span class="stat-label">ব্যায়াম ধরণ</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">ফিটনেস লেভেল</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#exercises" class="active">ব্যায়াম</a>
+    <a href="#schedule">সাপ্তাহিক রুটিন</a>
+    <a href="#tips">টিপস</a>
+    <a href="#nutrition">পুষ্টি</a>
+    <a href="#progress">প্রগ্রেস</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- EXERCISES -->
+  <section id="exercises">
+    <div class="section-header">
+      <div class="section-icon">💪</div>
+      <div>
+        <h2>ব্যায়ামের ধরণ</h2>
+        <p>বিভিন্ন ক্যাটাগরির ব্যায়াম এবং তাদের উপকারিতা</p>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-thumb warm">
+          🏃
+          <span class="card-badge">কার্ডিও</span>
+        </div>
+        <div class="card-body">
+          <h3>দৌড় ও হাঁটা</h3>
+          <p>হৃদযন্ত্র শক্তিশালী করে, ক্যালোরি বার্ন করে এবং মানসিক চাপ কমায়।</p>
+          <div class="card-meta">
+            <div class="meta-chip"><span>⏱️</span> ৩০ মিনিট</div>
+            <div class="meta-chip"><span>🔥</span> ৩০০ ক্যালোরি</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-thumb cool">
+          🏋️
+          <span class="card-badge">শক্তি</span>
+        </div>
+        <div class="card-body">
+          <h3>ওয়েট ট্রেনিং</h3>
+          <p>পেশী গঠন করে, হাড় শক্ত করে এবং বিপাক ক্রিয়া উন্নত করে।</p>
+          <div class="card-meta">
+            <div class="meta-chip"><span>⏱️</span> ৪৫ মিনিট</div>
+            <div class="meta-chip"><span>🔥</span> ২৫০ ক্যালোরি</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-thumb green">
+          🧘
+          <span class="card-badge">নমনীয়তা</span>
+        </div>
+        <div class="card-body">
+          <h3>যোগব্যায়াম / স্ট্রেচিং</h3>
+          <p>শরীরের নমনীয়তা বাড়ায়, পেশীর টান কমায় এবং মন শান্ত রাখে।</p>
+          <div class="card-meta">
+            <div class="meta-chip"><span>⏱️</span> ২০ মিনিট</div>
+            <div class="meta-chip"><span>🔥</span> ১২০ ক্যালোরি</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-thumb purple">
+          🚴
+          <span class="card-badge">অ্যারোবিক</span>
+        </div>
+        <div class="card-body">
+          <h3>সাইক্লিং</h3>
+          <p>পা ও নিতম্বের পেশী মজবুত করে, হাঁটু রক্ষা করে ও ওজন কমায়।</p>
+          <div class="card-meta">
+            <div class="meta-chip"><span>⏱️</span> ৪০ মিনিট</div>
+            <div class="meta-chip"><span>🔥</span> ৩৫০ ক্যালোরি</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-thumb warm">
+          🤸
+          <span class="card-badge">শারীরিক ওজন</span>
+        </div>
+        <div class="card-body">
+          <h3>বডিওয়েট এক্সারসাইজ</h3>
+          <p>কোনো সরঞ্জাম ছাড়াই পুশআপ, স্কোয়াট, লাঞ্জ — যেকোনো জায়গায় করুন।</p>
+          <div class="card-meta">
+            <div class="meta-chip"><span>⏱️</span> ৩০ মিনিট</div>
+            <div class="meta-chip"><span>🔥</span> ২০০ ক্যালোরি</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-thumb cool">
+          🏊
+          <span class="card-badge">সম্পূর্ণ শরীর</span>
+        </div>
+        <div class="card-body">
+          <h3>সাঁতার</h3>
+          <p>সমস্ত পেশীকে কাজে লাগায়, জয়েন্টে চাপ নেই — আদর্শ সব বয়সের জন্য।</p>
+          <div class="card-meta">
+            <div class="meta-chip"><span>⏱️</span> ৪৫ মিনিট</div>
+            <div class="meta-chip"><span>🔥</span> ৪০০ ক্যালোরি</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="schedule">
+    <div class="section-header">
+      <div class="section-icon">📅</div>
+      <div>
+        <h2>সাপ্তাহিক রুটিন</h2>
+        <p>একজন শুরু করা ব্যক্তির জন্য আদর্শ সাপ্তাহিক প্ল্যান</p>
+      </div>
+    </div>
+
+    <div class="schedule-grid">
+      <div class="day-row">
+        <div class="day-name">সোমবার</div>
+        <div class="day-exercises">
+          <span class="ex-tag">পুশআপ ৩×১৫</span>
+          <span class="ex-tag">স্কোয়াট ৩×২০</span>
+          <span class="ex-tag">প্ল্যাংক ৩×৩০সেকেন্ড</span>
+        </div>
+        <div class="day-duration">⏱ ৪০ মিনিট</div>
+      </div>
+
+      <div class="day-row">
+        <div class="day-name">মঙ্গলবার</div>
+        <div class="day-exercises">
+          <span class="ex-tag">হাঁটা/দৌড় ৩০ মিনিট</span>
+          <span class="ex-tag">স্ট্রেচিং</span>
+        </div>
+        <div class="day-duration">⏱ ৪৫ মিনিট</div>
+      </div>
+
+      <div class="day-row">
+        <div class="day-name">বুধবার</div>
+        <div class="day-exercises">
+          <span class="rest-tag">বিশ্রাম দিন</span>
+          <span class="ex-tag">হালকা যোগব্যায়াম</span>
+        </div>
+        <div class="day-duration">⏱ ২০ মিনিট</div>
+      </div>
+
+      <div class="day-row">
+        <div class="day-name">বৃহস্পতিবার</div>
+        <div class="day-exercises">
+          <span class="ex-tag">লাঞ্জ ৩×১২</span>
+          <span class="ex-tag">পুলআপ ৩×৮</span>
+          <span class="ex-tag">বাইসেপ কার্ল ৩×১৫</span>
+        </div>
+        <div class="day-duration">⏱ ৪৫ মিনিট</div>
+      </div>
+
+      <div class="day-row">
+        <div class="day-name">শুক্রবার</div>
+        <div class="day-exercises">
+          <span class="ex-tag">সাইক্লিং বা সাঁতার</span>
+          <span class="ex-tag">কোর ওয়ার্কআউট</span>
+        </div>
+        <div class="day-duration">⏱ ৫০ মিনিট</div>
+      </div>
+
+      <div class="day-row">
+        <div class="day-name">শনিবার</div>
+        <div class="day-exercises">
+          <span class="ex-tag">ফুল বডি ওয়ার্কআউট</span>
+          <span class="ex-tag">বার্পি ৩×১০</span>
+          <span class="ex-tag">মাউন্টেন ক্লাইম্বার</span>
+        </div>
+        <div class="day-duration">⏱ ৬০ মিনিট</div>
+      </div>
+
+      <div class="day-row">
+        <div class="day-name">রবিবার</div>
+        <div class="day-exercises">
+          <span class="rest-tag">সম্পূর্ণ বিশ্রাম</span>
+        </div>
+        <div class="day-duration">🛌 রিকভারি</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section id="tips">
+    <div class="section-header">
+      <div class="section-icon">💡</div>
+      <div>
+        <h2>গুরুত্বপূর্ণ টিপস</h2>
+        <p>সেরা ফলাফলের জন্য এই বিষয়গুলো মনে রাখুন</p>
+      </div>
+    </div>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">💧</div>
+        <h3>পানি পান করুন</h3>
+        <p>ব্যায়ামের আগে, সময় ও পরে পর্যাপ্ত পানি পান করুন। প্রতিদিন কমপক্ষে ৮-১০ গ্লাস পানি পান নিশ্চিত করুন।</p>
+      </div>
+
+      <div class="tip-card blue">
+        <div class="tip-icon">😴</div>
+        <h3>পর্যাপ্ত ঘুম</h3>
+        <p>প্রতি রাতে ৭-৮ ঘণ্টা ঘুমান। ঘুমের মধ্যে পেশী পুনরুদ্ধার হয় এবং শক্তি ফিরে আসে।</p>
+      </div>
+
+      <div class="tip-card green">
+        <div class="tip-icon">🔥</div>
+        <h3>ওয়ার্মআপ করুন</h3>
+        <p>প্রতিটি ব্যায়ামের আগে ৫-১০ মিনিট ওয়ার্মআপ করুন। এতে ইনজুরির ঝুঁকি কমে।</p>
+      </div>
+
+      <div class="tip-card gold">
+        <div class="tip-icon">📈</div>
+        <h3>ধীরে ধীরে বাড়ান</h3>
+        <p>প্রথমে সহজ ব্যায়াম দিয়ে শুরু করুন, তারপর ধীরে ধীরে তীব্রতা ও সময় বাড়ান।</p>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">🧘</div>
+        <h3>মানসিক স্বাস্থ্য</h3>
+        <p>ব্যায়াম শুধু শারীরিক নয়, মানসিক স্বাস্থ্যও উন্নত করে। মেডিটেশনও অভ্যাস করুন।</p>
+      </div>
+
+      <div class="tip-card blue">
+        <div class="tip-icon">🎯</div>
+        <h3>লক্ষ্য নির্ধারণ করুন</h3>
+        <p>বাস্তবসম্মত ছোট ছোট লক্ষ্য তৈরি করুন এবং প্রতিটি অর্জন উদযাপন করুন।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUTRITION -->
+  <section id="nutrition">
+    <div class="section-header">
+      <div class="section-icon">🥗</div>
+      <div>
+        <h2>পুষ্টি পরামর্শ</h2>
+        <p>সুষম খাদ্যাভ্যাস ব্যায়ামের ফলাফলকে দ্বিগুণ করে</p>
+      </div>
+    </div>
+
+    <div class="nutrition-row">
+      <div class="nutrient">
+        <div class="nutrient-icon">🍚</div>
+        <h4>কার্বোহাইড্রেট</h4>
+        <p>শক্তির প্রধান উৎস। ভাত, রুটি, ওটস।</p>
+      </div>
+      <div class="nutrient">
+        <div class="nutrient-icon">🥚</div>
+        <h4>প্রোটিন</h4>
+        <p>পেশী গড়তে সাহায্য করে। ডিম, মাছ, ডাল।</p>
+      </div>
+      <div class="nutrient">
+        <div class="nutrient-icon">🥑</div>
+        <h4>স্বাস্থ্যকর ফ্যাট</h4>
+        <p>হরমোন ও মস্তিষ্কের জন্য। বাদাম, অলিভ অয়েল।</p>
+      </div>
+      <div class="nutrient">
+        <div class="nutrient-icon">🥦</div>
+        <h4>ভিটামিন ও মিনারেল</h4>
+        <p>রোগ প্রতিরোধ ক্ষমতা বাড়ায়। শাকসবজি, ফলমূল।</p>
+      </div>
+    </div>
+
+    <div class="tip-card green" style="padding:24px;">
+      <div style="font-size:16px;font-weight:700;color:#15803d;margin-bottom:10px;">⚡ ব্যায়ামের আগে ও পরে খাবার</div>
+      <p style="color:#166534;margin-bottom:8px;">
+        <strong>আগে (৩০-৬০ মিনিট):</strong> হালকা কার্বোহাইড্রেট — কলা, ওটস, বা একটি স্লাইস রুটি।
+      </p>
+      <p style="color:#166534;">
+        <strong>পরে (৩০ মিনিটের মধ্যে):</strong> প্রোটিন সমৃদ্ধ খাবার — ডিম, দই বা ডাল যাতে পেশী দ্রুত সেরে ওঠে।
+      </p>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section id="progress">
+    <div class="section-header">
+      <div class="section-icon">📊</div>
+      <div>
+        <h2>৪ সপ্তাহের প্রগ্রেস ট্র্যাকার</h2>
+        <p>প্রথম মাসের মাইলস্টোন পরিকল্পনা</p>
+      </div>
+    </div>
+
+    <div class="tracker">
+      <h3>🎯 মাসিক লক্ষ্যমাত্রা</h3>
+      <div class="weeks">
+        <div class="week done">
+          <div class="week-num">সপ্তাহ ১</div>
+          <div class="week-goal">অভ্যাস তৈরি</div>
+          <div class="week-check">✅</div>
+        </div>
+        <div class="week current">
+          <div class="week-num">সপ্তাহ ২</div>
+          <div class="week-goal">গতি বাড়ানো</div>
+          <div class="week-check">⭐</div>
+        </div>
+        <div class="week">
+          <div class="week-num">সপ্তাহ ৩</div>
+          <div class="week-goal">তীব্রতা বৃদ্ধি</div>
+          <div class="week-check">🔒</div>
+        </div>
+        <div class="week">
+          <div class="week-num">সপ্তাহ ৪</div>
+          <div class="week-goal">পরিপূর্ণ রুটিন</div>
+          <div class="week-check">🔒</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>তৈরি করেছে <strong>ফিটনেস গাইড বাংলা</strong> · নিয়মিত ব্যায়াম করুন, সুস্থ থাকুন 💪</p>
+  <p style="margin-top:8px; font-size:12px;">যেকোনো বড় স্বাস্থ্য পরিবর্তনের আগে চিকিৎসকের পরামর্শ নিন।</p>
+</footer>
+
+<script>
+  const navLinks = document.querySelectorAll('nav a');
+  const sections = document.querySelectorAll('section');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+
+</body>
+</html>
